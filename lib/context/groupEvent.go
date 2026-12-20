@@ -1,0 +1,33 @@
+package context
+
+import (
+	"github.com/KasumiYuku/Aurorix/lib/api"
+)
+
+type ApplyJoinGroupContext struct {
+	*Context
+	Answer  string
+	groupId string
+	userId  string
+	eventId string
+}
+
+func (ctx *ApplyJoinGroupContext) Init(requestId, groupId, userId string, client *api.BotAPI) {
+	ctx.Context = &Context{}
+	ctx.Context.Init("", requestId, client)
+	ctx.eventId = requestId
+	ctx.groupId = groupId
+	ctx.userId = userId
+}
+
+func (ctx *ApplyJoinGroupContext) Accept() error {
+	return ctx.Context.Qapi.AcceptGroupJoinRequest(ctx.eventId, ctx.groupId, ctx.userId)
+}
+
+func (ctx *ApplyJoinGroupContext) Deny(reason string) error {
+	return ctx.Context.Qapi.RejectGroupJoinRequest(ctx.eventId, ctx.groupId, ctx.userId, reason)
+}
+
+func (ctx *ApplyJoinGroupContext) DenyAndAddToBlacklist(reanson string) error {
+	return ctx.Context.Qapi.RejectGroupJoinRequestAndAddToBlacklist(ctx.eventId, ctx.groupId, ctx.userId, reanson)
+}

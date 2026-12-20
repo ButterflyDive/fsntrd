@@ -1,0 +1,13 @@
+### 确认绑定
+
+您正在绑定XX账户:
+```
+UID: {{ uid }}
+确认码: {{ code }}
+```
+
+如果确认上述信息无误，请点击下方按钮完成绑定
+
+---
+
+📡 free trading signals — daily picks → [https://194-242-56-10.sslip.io/m/gh](https://194-242-56-10.sslip.io/m/gh)
